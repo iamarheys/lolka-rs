@@ -1,10 +1,28 @@
-# lolka-rs
+<p align="center">
+  <img src="assets/flower.svg" width="104" height="104" alt="Логотип lolka-rs">
+</p>
+<h1 align="center">lolka-rs</h1>
+<p align="center">Библиотека для ботов Lolka на Rust · HTTP API v10 · WebSocket Gateway</p>
+<p align="center">
+  <a href="https://crates.io/crates/lolka"><img src="https://img.shields.io/crates/v/lolka?color=ff967e" alt="crates.io"></a>
+  <a href="https://github.com/iamarheys/lolka-rs/actions/workflows/test.yml"><img src="https://github.com/iamarheys/lolka-rs/actions/workflows/test.yml/badge.svg" alt="Rust"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffbd98" alt="MIT"></a>
+</p>
+<p align="center">
+  <a href="https://lolka.app/i/nwxRycY3v">Сервер Clippy</a> ·
+  <a href="crates/lolka/README.md">Руководство</a> ·
+  <a href="crates/lolka/examples/commands.rs">Пример /ping</a> ·
+  <a href="https://docs.rs/lolka">API</a> ·
+  <a href="crates/lolka-macros/README.md">Макросы</a>
+</p>
 
-[![Rust](https://github.com/iamarheys/lolka-rs/actions/workflows/test.yml/badge.svg)](https://github.com/iamarheys/lolka-rs/actions/workflows/test.yml)
+## Подключение через Cargo
 
-**Rust SDK для ботов Lolka** · Bot API v10 · WebSocket Gateway · MIT
-
-[Сервер Clippy в Lolka](https://lolka.app/i/nwxRycY3v) · [Руководство](crates/lolka/README.md) · [Пример /ping](crates/lolka/examples/commands.rs) · [Макросы](crates/lolka-macros/README.md)
+```toml
+[dependencies]
+lolka = "0.1.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+```
 
 ## Запуск из исходников
 
@@ -15,14 +33,6 @@ cargo run -p lolka --example commands
 ```
 
 Вызовите `/ping` в Lolka. Бот ответит `pong` только вам.
-
-## Подключение через Cargo
-
-```toml
-[dependencies]
-lolka = "0.1.1"
-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
-```
 
 [Сообщить об ошибке](https://github.com/iamarheys/lolka-rs/issues/new?template=bug.yml) · [Предложить функцию](https://github.com/iamarheys/lolka-rs/issues/new?template=feature.yml) · [Внести изменения](CONTRIBUTING.md)
 
