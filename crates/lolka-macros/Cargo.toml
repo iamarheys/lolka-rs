@@ -1,0 +1,19 @@
+[package]
+name = "lolka-macros"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Slash command attribute macros for the lolka Rust bot framework"
+documentation = "https://docs.rs/lolka-macros"
+repository = "https://github.com/iamarheys/lolka-rs"
+readme = "README.md"
+include = ["src/**/*.rs", "README.md", "LICENSE", "Cargo.toml"]
+keywords = ["lolka", "bot", "macros"]
+categories = ["development-tools::procedural-macro-helpers"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2", features = ["full"] }
+quote = "1"

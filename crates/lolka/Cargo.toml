@@ -1,0 +1,62 @@
+[package]
+name = "lolka"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Fast, flexible and ergonomic async Rust library for the Lolka Bot API v10 and Gateway"
+keywords = ["lolka", "bot", "api", "gateway", "websocket"]
+categories = ["api-bindings", "asynchronous"]
+
+documentation = "https://docs.rs/lolka"
+repository = "https://github.com/iamarheys/lolka-rs"
+readme = "README.md"
+include = ["src/**/*.rs", "examples/commands.rs", "README.md", "LICENSE", "Cargo.toml"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+serde_json = { workspace = true, optional = true }
+async-trait = { workspace = true, optional = true }
+bytes = { workspace = true, optional = true }
+fastrand = { workspace = true, optional = true }
+futures-util = { workspace = true, optional = true }
+itoa.workspace = true
+parking_lot = { workspace = true, optional = true }
+percent-encoding = { workspace = true, optional = true }
+reqwest = { workspace = true, optional = true }
+serde.workspace = true
+sonic-rs.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, optional = true }
+tokio-tungstenite = { workspace = true, optional = true }
+tracing = { workspace = true, optional = true }
+url = { workspace = true, optional = true }
+
+[dev-dependencies]
+url.workspace = true
+futures-util = { workspace = true, features = ["sink"] }
+serde_json.workspace = true
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "handshake"] }
+criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
+
+
+[features]
+default = ["gateway", "framework"]
+rest = ["dep:reqwest", "dep:tokio", "dep:bytes", "dep:fastrand", "dep:parking_lot", "dep:percent-encoding", "dep:tracing", "dep:futures-util"]
+cache = ["dep:parking_lot"]
+gateway = ["dep:url", "dep:async-trait", "rest", "cache", "dep:tokio-tungstenite"]
+framework = ["gateway", "dep:lolka-macros"]
+test-utils = ["gateway", "dep:serde_json", "tokio/io-util", "tokio/net", "tokio-tungstenite/handshake"]
+
+[dependencies.lolka-macros]
+path = "../lolka-macros"
+version = "0.1.0"
+optional = true
+
+
+[[example]]
+name = "commands"
+required-features = ["framework"]
