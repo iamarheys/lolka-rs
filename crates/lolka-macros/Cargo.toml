@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 description = "Slash command attribute macros for the lolka Rust bot framework"
 documentation = "https://docs.rs/lolka-macros"
+homepage = "https://lolka.app/i/nwxRycY3v"
 repository = "https://github.com/iamarheys/lolka-rs"
 readme = "README.md"
 include = ["src/**/*.rs", "README.md", "LICENSE", "Cargo.toml"]

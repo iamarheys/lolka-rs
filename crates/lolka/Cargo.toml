@@ -9,6 +9,7 @@ keywords = ["lolka", "bot", "api", "gateway", "websocket"]
 categories = ["api-bindings", "asynchronous"]
 
 documentation = "https://docs.rs/lolka"
+homepage = "https://lolka.app/i/nwxRycY3v"
 repository = "https://github.com/iamarheys/lolka-rs"
 readme = "README.md"
 include = ["src/**/*.rs", "examples/commands.rs", "README.md", "LICENSE", "Cargo.toml"]
@@ -53,7 +54,7 @@ test-utils = ["gateway", "dep:serde_json", "tokio/io-util", "tokio/net", "tokio-
 
 [dependencies.lolka-macros]
 path = "../lolka-macros"
-version = "0.1.0"
+version = "0.1.1"
 optional = true
 
 

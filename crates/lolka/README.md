@@ -1,5 +1,7 @@
 # lolka
 
+[Сервер Clippy в Lolka](https://lolka.app/i/nwxRycY3v) · Вопросы по коду и обсуждение библиотеки.
+
 Неофициальная библиотека Rust для ботов в [Lolka](https://lolka.app). Поддерживает HTTP Bot API v10, события через WebSocket Gateway и слэш-команды. Для проверки токена достаточно HTTP-клиента. Для интерактивного бота начните с команды `/ping`.
 
 ## Установка
@@ -7,7 +9,7 @@
 В новом проекте выполните
 
 ```sh
-cargo add lolka --git https://github.com/iamarheys/lolka-rs.git
+cargo add lolka
 cargo add tokio --features macros,rt-multi-thread
 ```
 
@@ -64,7 +66,7 @@ let routes = Framework::new().command(issue);
 
 ## HTTP без Gateway
 
-Для утилиты, которая только вызывает API, достаточно `lolka = { git = "https://github.com/iamarheys/lolka-rs.git", default-features = false, features = ["rest"] }`. Этот пример проверяет подключение без отправки сообщений.
+Для утилиты, которая только вызывает API, достаточно `lolka = { version = "0.1.1", default-features = false, features = ["rest"] }`. Этот пример проверяет подключение без отправки сообщений.
 
 ```no_run
 #[tokio::main]

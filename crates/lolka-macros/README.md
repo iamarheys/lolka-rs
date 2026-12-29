@@ -1,5 +1,7 @@
 # lolka-macros
 
+[Сервер Clippy в Lolka](https://lolka.app/i/nwxRycY3v) · Вопросы по коду и обсуждение библиотеки.
+
 Макросы команд для [lolka](https://crates.io/crates/lolka). Подключите зависимость `lolka` с флагом `framework` (включён по умолчанию). Импортируйте макрос через `use lolka::command;`. Отдельно добавлять этот пакет не требуется.
 
 ```rust,ignore

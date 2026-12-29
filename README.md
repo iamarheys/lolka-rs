@@ -4,7 +4,7 @@
 
 **Rust SDK для ботов Lolka** · Bot API v10 · WebSocket Gateway · MIT
 
-[Руководство](crates/lolka/README.md) · [Пример /ping](crates/lolka/examples/commands.rs) · [Макросы](crates/lolka-macros/README.md)
+[Сервер Clippy в Lolka](https://lolka.app/i/nwxRycY3v) · [Руководство](crates/lolka/README.md) · [Пример /ping](crates/lolka/examples/commands.rs) · [Макросы](crates/lolka-macros/README.md)
 
 ## Запуск из исходников
 
@@ -20,7 +20,7 @@ cargo run -p lolka --example commands
 
 ```toml
 [dependencies]
-lolka = { git = "https://github.com/iamarheys/lolka-rs.git" }
+lolka = "0.1.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
