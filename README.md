@@ -1,5 +1,7 @@
 # lolka-rs
 
+[![Rust](https://github.com/iamarheys/lolka-rs/actions/workflows/test.yml/badge.svg)](https://github.com/iamarheys/lolka-rs/actions/workflows/test.yml)
+
 **Rust SDK для ботов Lolka** · Bot API v10 · WebSocket Gateway · MIT
 
 [Руководство](crates/lolka/README.md) · [Пример /ping](crates/lolka/examples/commands.rs) · [Макросы](crates/lolka-macros/README.md)
@@ -21,6 +23,8 @@ cargo run -p lolka --example commands
 lolka = { git = "https://github.com/iamarheys/lolka-rs.git" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
+
+[Сообщить об ошибке](https://github.com/iamarheys/lolka-rs/issues/new?template=bug.yml) · [Предложить функцию](https://github.com/iamarheys/lolka-rs/issues/new?template=feature.yml) · [Внести изменения](CONTRIBUTING.md)
 
 ## Проверки
 

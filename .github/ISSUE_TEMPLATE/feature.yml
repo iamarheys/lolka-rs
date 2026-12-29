@@ -1,0 +1,21 @@
+name: Предложение
+description: Предложить изменение API или новую функцию
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Публичная заявка. Удалите токены, файлы .env и личные данные."
+  - type: textarea
+    id: field0
+    attributes:
+      label: "Задача"
+      description: "Что вы хотите сделать и что сейчас мешает?"
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: "Вариант решения"
+      description: "Покажите желаемый вызов на Rust или опишите поведение"
+    validations:
+      required: true

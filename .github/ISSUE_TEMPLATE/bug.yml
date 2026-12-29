@@ -1,0 +1,28 @@
+name: Ошибка
+description: Сообщить о сбое библиотеки
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Публичная заявка. Удалите токены, файлы .env и личные данные."
+  - type: textarea
+    id: field0
+    attributes:
+      label: "Версии"
+      description: "Версия lolka или хеш коммита, rustc -V и ОС"
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: "Как повторить"
+      description: "Шаги и минимальный пример на Rust"
+    validations:
+      required: true
+  - type: textarea
+    id: field2
+    attributes:
+      label: "Результат"
+      description: "Что ожидали и что получили? Приложите текст ошибки без личных данных"
+    validations:
+      required: true
