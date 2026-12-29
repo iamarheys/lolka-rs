@@ -1,0 +1,16 @@
+[package]
+name = "lolka-cache"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository = "https://github.com/iamarheys/lolka-rs"
+homepage = "https://lolka.app/i/nwxRycY3v"
+documentation = "https://docs.rs/lolka-cache"
+readme = "README.md"
+include = ["src/**/*.rs", "LICENSE", "README.md", "Cargo.toml"]
+description = "Shared Lolka guild and channel cache"
+
+[dependencies]
+lolka-model.workspace = true
+parking_lot.workspace = true

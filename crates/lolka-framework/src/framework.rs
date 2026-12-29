@@ -1,5 +1,5 @@
 //! Slash commands, routing and shared checks.
-use crate::prelude::*;
+use lolka_gateway::*;
 use parking_lot::Mutex;
 use std::{
     collections::HashMap,

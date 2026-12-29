@@ -1,0 +1,196 @@
+{
+  "afk_channel_id": null,
+  "afk_timeout": 300,
+  "channels": [
+    {
+      "flags": 0,
+      "guild_id": "9000000000000002",
+      "id": "9000000000000005",
+      "last_message_id": null,
+      "name": "Текстовые каналы",
+      "nsfw": false,
+      "parent_id": null,
+      "permission_overwrites": [],
+      "position": 1,
+      "rate_limit_per_user": 0,
+      "topic": null,
+      "type": 4
+    },
+    {
+      "flags": 0,
+      "guild_id": "9000000000000002",
+      "id": "9000000000000007",
+      "last_message_id": null,
+      "name": "Голосовые каналы",
+      "nsfw": false,
+      "parent_id": null,
+      "permission_overwrites": [],
+      "position": 2,
+      "rate_limit_per_user": 0,
+      "topic": null,
+      "type": 4
+    },
+    {
+      "flags": 0,
+      "guild_id": "9000000000000002",
+      "id": "9000000000000001",
+      "last_message_id": null,
+      "name": "общий",
+      "nsfw": false,
+      "parent_id": "9000000000000005",
+      "permission_overwrites": [],
+      "position": 0,
+      "rate_limit_per_user": 0,
+      "topic": null,
+      "type": 0
+    },
+    {
+      "flags": 0,
+      "guild_id": "9000000000000002",
+      "id": "9000000000000008",
+      "last_message_id": null,
+      "name": "правила",
+      "nsfw": false,
+      "parent_id": null,
+      "permission_overwrites": [
+        {
+          "allow": "0",
+          "deny": "51200",
+          "id": "9000000000000002",
+          "type": 0
+        }
+      ],
+      "position": 0,
+      "rate_limit_per_user": 0,
+      "topic": null,
+      "type": 0
+    },
+    {
+      "bitrate": 64000,
+      "flags": 0,
+      "guild_id": "9000000000000002",
+      "id": "9000000000000009",
+      "last_message_id": null,
+      "name": "Общий",
+      "nsfw": false,
+      "parent_id": "9000000000000007",
+      "permission_overwrites": [],
+      "position": 0,
+      "rate_limit_per_user": 0,
+      "rtc_region": null,
+      "topic": null,
+      "type": 2,
+      "user_limit": 0
+    }
+  ],
+  "emojis": [],
+  "features": [
+    "COMMUNITY",
+    "NEWS"
+  ],
+  "guild_scheduled_events": [],
+  "icon": null,
+  "id": "9000000000000002",
+  "joined_at": "2026-12-23T07:29:43Z",
+  "large": false,
+  "member_count": 2,
+  "members": [
+    {
+      "avatar": null,
+      "avatar_decoration_data": null,
+      "banner": null,
+      "deaf": false,
+      "flags": 0,
+      "joined_at": "2026-12-23T07:08:07Z",
+      "mute": false,
+      "nick": null,
+      "pending": false,
+      "roles": [],
+      "user": {
+        "avatar": null,
+        "avatar_decoration_data": null,
+        "bot": false,
+        "clan": null,
+        "discriminator": "0",
+        "global_name": "demo-user",
+        "id": "9000000000000003",
+        "primary_guild": null,
+        "username": "demo"
+      }
+    },
+    {
+      "avatar": null,
+      "avatar_decoration_data": null,
+      "banner": null,
+      "deaf": false,
+      "flags": 0,
+      "joined_at": "2026-12-23T07:29:43Z",
+      "mute": false,
+      "nick": null,
+      "pending": false,
+      "roles": [
+        "9000000000000006"
+      ],
+      "user": {
+        "avatar": null,
+        "avatar_decoration_data": null,
+        "bot": true,
+        "clan": null,
+        "discriminator": "0",
+        "global_name": null,
+        "id": "9000000000000000",
+        "primary_guild": null,
+        "username": "demo_bot"
+      }
+    }
+  ],
+  "mfa_level": 0,
+  "name": "Clippy",
+  "owner_id": "9000000000000003",
+  "preferred_locale": "ru",
+  "premium_subscription_count": 0,
+  "presences": [],
+  "roles": [
+    {
+      "color": 0,
+      "colors": {
+        "primary_color": 0,
+        "secondary_color": null,
+        "tertiary_color": null
+      },
+      "flags": 0,
+      "hoist": false,
+      "icon": null,
+      "id": "9000000000000006",
+      "managed": true,
+      "mentionable": false,
+      "name": "demo_bot",
+      "permissions": "7718575886561015",
+      "position": 1,
+      "unicode_emoji": null
+    },
+    {
+      "color": 0,
+      "colors": {
+        "primary_color": 0,
+        "secondary_color": null,
+        "tertiary_color": null
+      },
+      "flags": 0,
+      "hoist": false,
+      "icon": null,
+      "id": "9000000000000002",
+      "managed": true,
+      "mentionable": false,
+      "name": "@everyone",
+      "permissions": "954378344451649",
+      "position": 0,
+      "unicode_emoji": null
+    }
+  ],
+  "soundboard_sounds": [],
+  "stage_instances": [],
+  "threads": [],
+  "unavailable": false,
+  "voice_states": []
+}

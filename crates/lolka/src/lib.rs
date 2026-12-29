@@ -5,15 +5,15 @@
 //!
 //! ## Features
 //!
-//! - **Fast**: SIMD-accelerated JSON via [`sonic_rs`], typed allocation-free
+//! - **Fast**: SIMD-accelerated JSON via `sonic_rs`, typed allocation-free
 //!   snowflakes ([`Id<T>`]), zero-copy Gateway envelope parsing, HTTP/2
 //!   connection pooling and a lean event dispatch path.
 //! - **Flexible**: strongly typed models for the common objects, open enums
 //!   with an `Unknown(raw)` variant, a raw `sonic_rs::Value` escape hatch and
 //!   generic [`MessagePayload`]/[`Embed`]/[`Component`] builders.
-//! - **Ergonomic**: a single [`EventHandler`] trait with default no-op methods,
+//! - **Ergonomic**: a single `EventHandler` trait with default no-op methods,
 //!   typed slash-command builders with an idempotent synchronizer, and an
-//!   in-memory [`Cache`] updated automatically from Gateway events. Cursor
+//!   in-memory `Cache` updated automatically from Gateway events. Cursor
 //!   pagination helpers collect message history, guild members, reactions and
 //!   guilds across pages; message payload builders support deduplication nonces.
 //!
@@ -59,46 +59,25 @@
 #![forbid(unsafe_code)]
 
 #[cfg(feature = "cache")]
-pub mod cache;
-#[cfg(feature = "gateway")]
-pub mod client;
-pub mod error;
-pub mod event;
-#[cfg(feature = "gateway")]
-pub mod gateway;
-#[cfg(feature = "gateway")]
-pub mod handler;
-pub mod id;
-pub mod intents;
-pub mod model;
-pub mod permissions;
-#[cfg(feature = "rest")]
-pub mod rest;
-
-#[cfg(feature = "gateway")]
-pub use async_trait::async_trait;
-
-#[cfg(feature = "cache")]
-pub use cache::{Cache, CacheLimits};
-#[cfg(feature = "gateway")]
-pub use client::{
-    Client, ClientBuilder, Context, DispatchMode, DispatchOptions, GatewayMetrics, Overflow,
+pub use lolka_cache::{cache, Cache, CacheLimits};
+#[cfg(feature = "framework")]
+pub use lolka_framework::{
+    command, framework, Argument, CommandContext, Framework, Mentionable, Route, Scope,
 };
-pub use error::{ApiError, Error, Result};
-pub use event::Event;
 #[cfg(feature = "gateway")]
-pub use gateway::{GatewayConfig, SessionState};
-#[cfg(feature = "gateway")]
-pub use handler::EventHandler;
-pub use id::*;
-pub use intents::Intents;
-pub use model::*;
-pub use permissions::Permissions;
+pub use lolka_gateway::{
+    async_trait, client, gateway, handler, Client, ClientBuilder, Context, DispatchMode,
+    DispatchOptions, EventHandler, GatewayConfig, GatewayMetrics, Overflow, SessionState,
+};
 #[cfg(feature = "rest")]
-pub use rest::{Rest, RestBuilder, RetryPolicy, API_VERSION, DEFAULT_API_BASE};
-
+pub use lolka_http::{rest, Rest, RestBuilder, RetryPolicy, API_VERSION, DEFAULT_API_BASE};
+pub use lolka_model::*;
+#[cfg(feature = "test-utils")]
+pub use lolka_test::testing;
 /// Everything a handler usually needs, in one import.
 pub mod prelude {
+    #[cfg(feature = "gateway")]
+    pub use crate::async_trait;
     #[cfg(feature = "cache")]
     pub use crate::cache::Cache;
     #[cfg(feature = "gateway")]
@@ -114,17 +93,5 @@ pub mod prelude {
     #[cfg(feature = "rest")]
     pub use crate::rest::Rest;
     #[cfg(feature = "framework")]
-    pub use crate::{command, CommandContext, Framework, Route, Scope};
-    #[cfg(feature = "gateway")]
-    pub use async_trait::async_trait;
+    pub use crate::{command, Argument, CommandContext, Framework, Mentionable, Route, Scope};
 }
-
-#[cfg(feature = "framework")]
-pub mod framework;
-#[cfg(feature = "framework")]
-pub use framework::{CommandContext, Framework, Route, Scope};
-#[cfg(feature = "framework")]
-pub use lolka_macros::command;
-
-#[cfg(feature = "test-utils")]
-pub mod testing;

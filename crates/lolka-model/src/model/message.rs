@@ -303,7 +303,7 @@ pub mod flags {
 /// Outgoing message payload used for sending and editing messages.
 ///
 /// ```
-/// use lolka::{Embed, MessagePayload};
+/// use lolka_model::{Embed, MessagePayload};
 ///
 /// let payload = MessagePayload::new()
 ///     .content("Привет из Rust!")

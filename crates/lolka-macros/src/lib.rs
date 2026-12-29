@@ -12,14 +12,17 @@ pub fn command(args: TokenStream, item: TokenStream) -> TokenStream {
     }
     let mut name = f.sig.ident.to_string();
     let mut desc = name.clone();
+    let mut sdk: syn::Path = syn::parse_quote!(::lolka);
     let parser = syn::meta::parser(|m| {
         let v = m.value()?.parse::<LitStr>()?.value();
-        if m.path.is_ident("name") {
+        if m.path.is_ident("sdk") {
+            sdk = syn::parse_str(&v)?;
+        } else if m.path.is_ident("name") {
             name = v
         } else if m.path.is_ident("description") {
             desc = v
         } else {
-            return Err(m.error("expected name or description"));
+            return Err(m.error("expected name, description or sdk"));
         }
         Ok(())
     });
@@ -50,30 +53,29 @@ pub fn command(args: TokenStream, item: TokenStream) -> TokenStream {
         let Type::Path(path) = a.ty.as_ref() else {
             return fail(a, "expected owned argument");
         };
-        let mut ty = path.path.segments.last().unwrap();
-        let required = ty.ident != "Option";
-        if !required {
-            let PathArguments::AngleBracketed(g) = &ty.arguments else {
+        let last = path.path.segments.last().unwrap();
+        let required = last.ident != "Option";
+        let ty = if required {
+            a.ty.as_ref()
+        } else {
+            let PathArguments::AngleBracketed(g) = &last.arguments else {
                 return fail(a, "missing option type");
             };
-            let Some(GenericArgument::Type(Type::Path(inner))) = g.args.first() else {
+            let Some(GenericArgument::Type(inner)) = g.args.first() else {
                 return fail(a, "invalid option type");
             };
-            ty = inner.path.segments.last().unwrap();
-        }
-        let (builder, getter) = match ty.ident.to_string().as_str() {
-            "String" => (quote!(string), quote!(value.as_str().map(str::to_owned))),
-            "i64" => (quote!(integer), quote!(value.as_i64())),
-            "bool" => (quote!(boolean), quote!(value.as_bool())),
-            "f64" => (quote!(number), quote!(value.as_f64())),
-            _ => return fail(a, "supported types: String, i64, bool, f64, Option<T>"),
+            inner
         };
-        options.push(
-            quote!(.option(::lolka::CommandOption::#builder(#key,#help).required(#required))),
-        );
-        let v = quote!(__lolka_ctx.interaction.option(#key).map(|value|#getter.ok_or_else(||::lolka::Error::other(concat!("invalid option: ",#key)))).transpose()?);
+        let kind = quote!(<#ty as #sdk::Argument>::KIND);
+        options
+            .push(quote!(.option(#sdk::CommandOption::new(#kind,#key,#help).required(#required))));
+        let v = quote!(__lolka_ctx.interaction.option(#key).map(|value|{
+            if value.kind!=#kind{return Err(#sdk::Error::other(concat!("wrong option type: ",#key)))}
+            <#ty as #sdk::Argument>::parse(value,&__lolka_ctx.interaction)
+                .ok_or_else(||#sdk::Error::other(concat!("invalid option: ",#key)))
+        }).transpose()?);
         let v = if required {
-            quote!(#v.ok_or_else(||::lolka::Error::other(concat!("missing option: ",#key)))?)
+            quote!(#v.ok_or_else(||#sdk::Error::other(concat!("missing option: ",#key)))?)
         } else {
             v
         };
@@ -84,10 +86,10 @@ pub fn command(args: TokenStream, item: TokenStream) -> TokenStream {
     let vis = f.vis.clone();
     f.vis = syn::Visibility::Inherited;
     quote! {
-        #vis fn #id() -> ::lolka::Route {
+        #vis fn #id() -> #sdk::Route {
             #f
-            ::lolka::Route::new(
-                ::lolka::Command::chat_input(#name, #desc) #(#options)*,
+            #sdk::Route::new(
+                #sdk::Command::chat_input(#name, #desc) #(#options)*,
                 |__lolka_ctx| async move {
                     #(#bindings)*
                     #id(__lolka_ctx, #(#args),*).await

@@ -1,0 +1,20 @@
+[package]
+name = "lolka-test"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository = "https://github.com/iamarheys/lolka-rs"
+homepage = "https://lolka.app/i/nwxRycY3v"
+documentation = "https://docs.rs/lolka-test"
+readme = "README.md"
+include = ["src/**/*.rs", "LICENSE", "README.md", "Cargo.toml"]
+description = "Loopback HTTP and Gateway test utilities for Lolka"
+
+[dependencies]
+lolka-gateway.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+serde_json.workspace = true
+url.workspace = true
+futures-util = {workspace=true, features=["sink"]}

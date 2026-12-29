@@ -13,7 +13,33 @@ use crate::error::Result;
 use crate::id::*;
 use crate::permissions::Permissions;
 #[cfg(feature = "rest")]
-use crate::rest::Rest;
+#[async_trait::async_trait]
+/// Operations used by interaction replies. Implemented by the HTTP client.
+pub trait InteractionTransport: Sync {
+    async fn create_interaction_response(
+        &self,
+        id: InteractionId,
+        token: &str,
+        response: &InteractionResponse,
+    ) -> Result<()>;
+    async fn create_followup_message(
+        &self,
+        id: ApplicationId,
+        token: &str,
+        payload: &MessagePayload,
+    ) -> Result<Message>;
+    async fn edit_original_interaction_response(
+        &self,
+        id: ApplicationId,
+        token: &str,
+        payload: &MessagePayload,
+    ) -> Result<Message>;
+    async fn delete_original_interaction_response(
+        &self,
+        id: ApplicationId,
+        token: &str,
+    ) -> Result<()>;
+}
 
 open_enum! {
     /// Type of an interaction.
@@ -347,56 +373,76 @@ impl Interaction {
     /// The initial response has to be sent within 3 seconds after receiving the
     /// interaction.
     #[cfg(feature = "rest")]
-    pub async fn respond(&self, rest: &Rest, response: &InteractionResponse) -> Result<()> {
+    pub async fn respond(
+        &self,
+        rest: &impl InteractionTransport,
+        response: &InteractionResponse,
+    ) -> Result<()> {
         rest.create_interaction_response(self.id, &self.token, response)
             .await
     }
 
     /// Reply with a message (interaction callback type 4).
     #[cfg(feature = "rest")]
-    pub async fn reply(&self, rest: &Rest, payload: &MessagePayload) -> Result<()> {
+    pub async fn reply(
+        &self,
+        rest: &impl InteractionTransport,
+        payload: &MessagePayload,
+    ) -> Result<()> {
         let response = InteractionResponse::message(payload)?;
         self.respond(rest, &response).await
     }
 
     /// Acknowledge the interaction and show a "thinking..." state (type 5).
     #[cfg(feature = "rest")]
-    pub async fn defer(&self, rest: &Rest, ephemeral: bool) -> Result<()> {
+    pub async fn defer(&self, rest: &impl InteractionTransport, ephemeral: bool) -> Result<()> {
         self.respond(rest, &InteractionResponse::defer(ephemeral))
             .await
     }
 
     /// Acknowledge a component interaction and keep the current message (type 6).
     #[cfg(feature = "rest")]
-    pub async fn defer_update(&self, rest: &Rest) -> Result<()> {
+    pub async fn defer_update(&self, rest: &impl InteractionTransport) -> Result<()> {
         self.respond(rest, &InteractionResponse::defer_update())
             .await
     }
 
     /// Update the message a component is attached to (type 7).
     #[cfg(feature = "rest")]
-    pub async fn update_message(&self, rest: &Rest, payload: &MessagePayload) -> Result<()> {
+    pub async fn update_message(
+        &self,
+        rest: &impl InteractionTransport,
+        payload: &MessagePayload,
+    ) -> Result<()> {
         let response = InteractionResponse::update_message(payload)?;
         self.respond(rest, &response).await
     }
 
     /// Send a followup message to the interaction.
     #[cfg(feature = "rest")]
-    pub async fn followup(&self, rest: &Rest, payload: &MessagePayload) -> Result<Message> {
+    pub async fn followup(
+        &self,
+        rest: &impl InteractionTransport,
+        payload: &MessagePayload,
+    ) -> Result<Message> {
         rest.create_followup_message(self.application_id, &self.token, payload)
             .await
     }
 
     /// Edit the initial interaction response (`@original`).
     #[cfg(feature = "rest")]
-    pub async fn edit_original(&self, rest: &Rest, payload: &MessagePayload) -> Result<Message> {
+    pub async fn edit_original(
+        &self,
+        rest: &impl InteractionTransport,
+        payload: &MessagePayload,
+    ) -> Result<Message> {
         rest.edit_original_interaction_response(self.application_id, &self.token, payload)
             .await
     }
 
     /// Delete the initial interaction response (`@original`).
     #[cfg(feature = "rest")]
-    pub async fn delete_original(&self, rest: &Rest) -> Result<()> {
+    pub async fn delete_original(&self, rest: &impl InteractionTransport) -> Result<()> {
         rest.delete_original_interaction_response(self.application_id, &self.token)
             .await
     }

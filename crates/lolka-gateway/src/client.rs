@@ -51,9 +51,9 @@ impl Context {
 /// Configures and creates a [`Client`].
 ///
 /// ```no_run
-/// use lolka::{Client, Intents};
+/// use lolka_gateway::{Client, Intents};
 ///
-/// # fn build() -> lolka::Result<Client> {
+/// # fn build() -> lolka_gateway::Result<Client> {
 /// let client = Client::builder("token")
 ///     .intents(Intents::GUILDS | Intents::GUILD_MESSAGES)
 ///     .build()?;
@@ -192,8 +192,7 @@ impl ClientBuilder {
         self
     }
     /// Install a command framework as the event handler.
-    #[cfg(feature = "framework")]
-    pub fn framework(self, framework: crate::Framework) -> Self {
+    pub fn framework(self, framework: impl EventHandler + 'static) -> Self {
         self.handler(framework)
     }
     /// Build the client.
@@ -297,8 +296,8 @@ impl Client {
     /// Like [`Client::run`], but stops gracefully when `shutdown` resolves.
     ///
     /// ```no_run
-    /// # async fn demo() -> lolka::Result<()> {
-    /// let client = lolka::Client::new("token")?;
+    /// # async fn demo() -> lolka_gateway::Result<()> {
+    /// let client = lolka_gateway::Client::new("token")?;
     /// let (tx, rx) = tokio::sync::oneshot::channel::<()>();
     /// // ... call `tx.send(())` from somewhere to stop the bot.
     /// client

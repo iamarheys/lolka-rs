@@ -305,6 +305,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "dotenvy"
+version = "0.15.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -787,22 +793,58 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "lolka"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
- "async-trait",
- "bytes",
  "criterion",
- "fastrand",
+ "dotenvy",
  "futures-util",
- "itoa",
- "lolka-macros",
- "parking_lot",
- "percent-encoding",
+ "lolka-cache",
+ "lolka-framework",
+ "lolka-gateway",
+ "lolka-http",
+ "lolka-model",
+ "lolka-test",
  "reqwest",
  "serde",
  "serde_json",
  "sonic-rs",
- "thiserror",
+ "tokio",
+ "tokio-tungstenite",
+]
+
+[[package]]
+name = "lolka-cache"
+version = "0.2.0"
+dependencies = [
+ "lolka-model",
+ "parking_lot",
+]
+
+[[package]]
+name = "lolka-framework"
+version = "0.2.0"
+dependencies = [
+ "lolka-gateway",
+ "lolka-macros",
+ "parking_lot",
+ "sonic-rs",
+ "tracing",
+]
+
+[[package]]
+name = "lolka-gateway"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "fastrand",
+ "futures-util",
+ "lolka-cache",
+ "lolka-http",
+ "lolka-model",
+ "reqwest",
+ "serde",
+ "sonic-rs",
  "tokio",
  "tokio-tungstenite",
  "tracing",
@@ -810,11 +852,54 @@ dependencies = [
 ]
 
 [[package]]
+name = "lolka-http"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "fastrand",
+ "futures-util",
+ "lolka-model",
+ "parking_lot",
+ "percent-encoding",
+ "reqwest",
+ "serde",
+ "sonic-rs",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "lolka-macros"
-version = "0.1.1"
+version = "0.2.0"
 dependencies = [
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "lolka-model"
+version = "0.2.0"
+dependencies = [
+ "async-trait",
+ "itoa",
+ "reqwest",
+ "serde",
+ "sonic-rs",
+ "thiserror",
+ "tokio-tungstenite",
+]
+
+[[package]]
+name = "lolka-test"
+version = "0.2.0"
+dependencies = [
+ "futures-util",
+ "lolka-gateway",
+ "serde_json",
+ "tokio",
+ "tokio-tungstenite",
+ "url",
 ]
 
 [[package]]

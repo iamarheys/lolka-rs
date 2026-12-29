@@ -119,6 +119,7 @@ impl std::error::Error for ApiError {}
 
 /// The error type used across the whole crate.
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum Error {
     #[cfg(feature = "rest")]
     /// Transport-level HTTP error.

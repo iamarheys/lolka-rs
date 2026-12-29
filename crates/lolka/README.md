@@ -1,19 +1,19 @@
 # lolka
 
-[Сервер Clippy в Lolka](https://lolka.app/i/nwxRycY3v) · Вопросы по коду и обсуждение библиотеки.
+[Сервер Clippy в Lolka](https://lolka.app/i/nwxRycY3v) · [Переход на 0.2.0](https://github.com/iamarheys/lolka-rs/blob/main/docs/SDK-0.2.0.md)
 
 Неофициальная библиотека Rust для ботов в [Lolka](https://lolka.app). Поддерживает HTTP Bot API v10, события через WebSocket Gateway и слэш-команды. Для проверки токена достаточно HTTP-клиента. Для интерактивного бота начните с команды `/ping`.
 
 ## Установка
 
-В новом проекте выполните
+Установите библиотеку из crates.io
 
 ```sh
-cargo add lolka
+cargo add lolka@0.2.0
 cargo add tokio --features macros,rt-multi-thread
 ```
 
-Задайте переменную окружения `LOLKA_TOKEN` с токеном **бота** без префикса `Bot `. Примеры читают окружение процесса. Файл `.env` сам по себе не загружается. Не помещайте токен в исходники и отчёты об ошибках.
+Задайте переменную окружения `LOLKA_TOKEN` с токеном **бота** без префикса `Bot `. Примеры ниже читают окружение процесса. Диагностические примеры `read_only` и `ready` также читают локальный `.env`. Не помещайте токен в исходники и отчёты об ошибках.
 
 ## Первая команда
 
@@ -42,7 +42,7 @@ async fn main() -> Result<()> {
 
 ## Аргументы и ответы
 
-Макрос `#[command]` превращает асинхронную функцию в фабрику маршрута. Первым параметром идёт `CommandContext`. Затем можно объявить `String`, `i64`, `bool` и `f64`. Необязательные аргументы оберните в `Option<T>` и поставьте после обязательных.
+Макрос `#[command]` превращает асинхронную функцию в фабрику маршрута. Первым параметром идёт `CommandContext`. Поддерживаются `String`, `bool`, `f32`, `f64`, целые типы Rust до 64 бит, `usize`, `isize`, `UserId`, `RoleId`, `ChannelId`, `AttachmentId`, `Mentionable`, `User`, `Member`, `Role`, `Channel`, `Attachment` и их варианты `Option<T>`. Необязательные аргументы оберните в `Option<T>` и поставьте после обязательных.
 
 ```rust
 use lolka::{command, CommandContext, Framework, Result};
@@ -66,7 +66,7 @@ let routes = Framework::new().command(issue);
 
 ## HTTP без Gateway
 
-Для утилиты, которая только вызывает API, достаточно `lolka = { version = "0.1.1", default-features = false, features = ["rest"] }`. Этот пример проверяет подключение без отправки сообщений.
+Для утилиты, которая только вызывает API, достаточно `lolka = { version = "0.2.0", default-features = false, features = ["rest"] }`. Этот пример проверяет подключение без отправки сообщений.
 
 ```no_run
 #[tokio::main]

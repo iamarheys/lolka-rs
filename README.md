@@ -16,11 +16,13 @@
   <a href="crates/lolka-macros/README.md">Макросы</a>
 </p>
 
+[Что изменилось в 0.2.0 и как обновиться](docs/SDK-0.2.0.md)
+
 ## Подключение через Cargo
 
 ```toml
 [dependencies]
-lolka = "0.1.1"
+lolka = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

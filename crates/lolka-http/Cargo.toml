@@ -1,0 +1,26 @@
+[package]
+name = "lolka-http"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository = "https://github.com/iamarheys/lolka-rs"
+homepage = "https://lolka.app/i/nwxRycY3v"
+documentation = "https://docs.rs/lolka-http"
+readme = "README.md"
+include = ["src/**/*.rs", "LICENSE", "README.md", "Cargo.toml"]
+description = "Lolka REST transport, rate limits and pagination"
+
+[dependencies]
+async-trait.workspace = true
+bytes.workspace = true
+fastrand.workspace = true
+futures-util.workspace = true
+parking_lot.workspace = true
+percent-encoding.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+sonic-rs.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+lolka-model = {workspace=true,features=["rest"]}

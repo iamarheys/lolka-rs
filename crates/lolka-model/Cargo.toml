@@ -1,0 +1,24 @@
+[package]
+name = "lolka-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository = "https://github.com/iamarheys/lolka-rs"
+homepage = "https://lolka.app/i/nwxRycY3v"
+documentation = "https://docs.rs/lolka-model"
+readme = "README.md"
+include = ["src/**/*.rs", "LICENSE", "README.md", "Cargo.toml"]
+description = "Typed Lolka API models, events and identifiers"
+
+[dependencies]
+serde.workspace = true
+sonic-rs.workspace = true
+thiserror.workspace = true
+itoa.workspace = true
+reqwest = {workspace=true,optional=true}
+tokio-tungstenite = {workspace=true,optional=true}
+async-trait = {workspace=true,optional=true}
+[features]
+rest = ["dep:reqwest","dep:async-trait"]
+gateway = ["dep:tokio-tungstenite"]

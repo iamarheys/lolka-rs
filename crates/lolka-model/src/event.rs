@@ -15,7 +15,8 @@ use crate::model::*;
 /// events still keep their original name.
 #[inline]
 #[cfg(feature = "gateway")]
-pub(crate) fn canonical_name(name: &str) -> std::borrow::Cow<'static, str> {
+#[doc(hidden)]
+pub fn canonical_name(name: &str) -> std::borrow::Cow<'static, str> {
     let known = match name {
         "READY" => "READY",
         "RESUMED" => "RESUMED",

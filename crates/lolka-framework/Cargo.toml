@@ -1,0 +1,19 @@
+[package]
+name = "lolka-framework"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository = "https://github.com/iamarheys/lolka-rs"
+homepage = "https://lolka.app/i/nwxRycY3v"
+documentation = "https://docs.rs/lolka-framework"
+readme = "README.md"
+include = ["src/**/*.rs", "LICENSE", "README.md", "Cargo.toml"]
+description = "Command routing and middleware for Lolka"
+
+[dependencies]
+lolka-gateway.workspace = true
+lolka-macros.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+sonic-rs.workspace = true
